@@ -1,19 +1,19 @@
-<!-- AI Disclosure: This page was built with assistance from an AI coding assistant (OpenAI Codex, 2026). The AI generated the initial HTML and CSS from the assignment instructions; the student reviewed, verified, and adjusted the layout, content, and accessibility markup. IEEE citation: OpenAI, 'Codex,' OpenAI, San Francisco, CA, USA, 2026. [Online]. Available: https://openai.com/codex -->
+<!-- AI Disclosure: This page was built with assistance from an AI coding assistant (OpenAI Codex, 2026). The AI generated the initial HTML and CSS from the assignment instructions; the student reviewed, verified, and adjusted the layout, content, and accessibility markup. IEEE citation: OpenAI, 'Codex,' OpenAI, San Francisco, CA, USA, 2026. [Online]. Available: https://openai.com/codex Part 2 was also built with assistance from OpenAI Codex (2026). -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recipe Book - Apple Crisp</title>
-  <meta name="description" content="This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.">
+  <title>Recipe Book</title>
+  <meta name="description" content="Discover eight recipes and search by name, description, or tag.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Recipe Book - Apple Crisp">
-  <meta property="og:description" content="This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.">
+  <meta property="og:title" content="Recipe Book">
+  <meta property="og:description" content="Discover eight recipes and search by name, description, or tag.">
   <meta property="og:url" content="https://taeganirving.github.io/WDD-131/recipes/">
   <meta property="og:image" content="https://taeganirving.github.io/WDD-131/recipes/images/apple-crisp.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Recipe Book - Apple Crisp">
-  <meta name="twitter:description" content="This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.">
+  <meta name="twitter:title" content="Recipe Book">
+  <meta name="twitter:description" content="Discover eight recipes and search by name, description, or tag.">
   <meta name="twitter:image" content="https://taeganirving.github.io/WDD-131/recipes/images/apple-crisp.jpg">
   <link rel="icon" href="images/recipe-book.png">
   <link rel="apple-touch-icon" href="images/recipe-book.png">
@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&amp;family=Spectral:wght@400;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="recipes.css">
+  <script src="recipes.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -36,24 +37,28 @@
         </button>
       </form>
     </section>
-    <article class="recipe-card" aria-labelledby="recipe-title">
-      <img class="recipe-image" src="images/apple-crisp.jpg" alt="Apple crisp with a golden crumble topping">
-      <div class="recipe-info">
-        <span class="tag">dessert</span>
-        <h2 id="recipe-title">APPLE CRISP</h2>
-        <div class="rating-row">
-          <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star-empty">☆</span>
-          </span>
-          <span class="rating-number">4.0</span>
+    <p id="search-status" role="status"></p>
+    <div id="recipe-results"></div>
+    <template id="recipe-template">
+      <article class="recipe-card" aria-labelledby="recipe-title">
+        <img class="recipe-image" src="images/apple-crisp.jpg" alt="Apple crisp with a golden crumble topping">
+        <div class="recipe-info">
+          <span class="tag">dessert</span>
+          <h2 id="recipe-title">APPLE CRISP</h2>
+          <div class="rating-row">
+            <span class="rating" role="img" aria-label="Rating: 4 out of 5 stars">
+              <span aria-hidden="true" class="icon-star">⭐</span>
+              <span aria-hidden="true" class="icon-star">⭐</span>
+              <span aria-hidden="true" class="icon-star">⭐</span>
+              <span aria-hidden="true" class="icon-star">⭐</span>
+              <span aria-hidden="true" class="icon-star-empty">☆</span>
+            </span>
+            <span class="rating-number">4.0</span>
+          </div>
+          <p class="description">This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.</p>
         </div>
-        <p class="description">This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.</p>
-      </div>
-    </article>
+      </article>
+    </template>
   </main>
   <footer>
     <a href="https://www.flaticon.com/free-icons/recipe" title="recipe icons">Recipe icons created by Freepik - Flaticon</a>
