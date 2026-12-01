@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wake Up | WDD 131 Week 11 Site Plan</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #12121A;
+      --muted: #8A9BA8;
+      --accent: #D9A441;
+      --text: #EDEDE8;
+      --line: #8a9ba85c;
+      --heading-font: "Cormorant Garamond", Georgia, serif;
+      --body-font: Inter, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 var(--body-font);
+    }
+
+    .wrap {
+      width: min(70rem, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font: 700 2rem/1.08 var(--heading-font);
+    }
+
+    h1 { font-size: clamp(4rem, 10vw, 8rem); }
+    h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+    h3 { font-size: 1.75rem; }
+    p { margin: 0; }
+    p + p { margin-top: .65rem; }
+    a { color: var(--accent); text-underline-offset: .3em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    figure, dl, dd { margin: 0; }
+
+    .topbar { border-block-end: 1px solid var(--line); }
+
+    .topbar .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem 2rem;
+      padding-block: .9rem;
+    }
+
+    .wordmark { font: 700 1.75rem/1 var(--heading-font); }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: .9rem;
+    }
+
+    .hero {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      padding-block: clamp(2rem, 6vw, 5rem);
+    }
+
+    .kicker {
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .intro { max-width: 38ch; margin-top: .75rem; }
+
+    .hero img, .mood-grid img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .hero img { aspect-ratio: 16 / 9; height: auto; }
+
+    figcaption, .muted, .credit {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    figcaption { padding-top: .6rem; }
+
+    .band {
+      padding-block: clamp(1.75rem, 5vw, 3.5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .band > h2 { margin-bottom: 1.2rem; }
+
+    .overview, .design-grid, .page-grid, .wireframes, .mood-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .overview h3, .design-grid h3, .page-grid h3 { margin-bottom: .5rem; }
+    .overview p, .page-grid p { max-width: 55ch; }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch {
+      display: block;
+      height: 2.5rem;
+      margin-bottom: .35rem;
+      border: 1px solid var(--muted);
+      border-radius: .2rem;
+      background: var(--swatch);
+    }
+
+    .palette dt, .font-label { font-weight: 600; }
+    .palette dd { color: var(--muted); font-size: .85rem; }
+    .font-sample + .font-sample { margin-top: 1rem; }
+    .heading-sample { color: var(--accent); font: 700 2.5rem/1.05 var(--heading-font); }
+    .font-sample p + p { margin-top: .25rem; }
+
+    .page-grid > section {
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: .25rem;
+    }
+
+    .nightmares { margin: .5rem 0 0; padding-inline-start: 1.2rem; }
+
+    .wireframe {
+      display: grid;
+      gap: .4rem;
+      padding: .65rem;
+      border: 1px solid var(--line);
+      border-radius: .25rem;
+    }
+
+    .wireframe-small { max-width: 18rem; }
+    .wireframe-large { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .wire-box {
+      display: grid;
+      place-items: center;
+      min-height: 2.25rem;
+      padding: .35rem;
+      border: 1px dashed var(--muted);
+      color: var(--text);
+      font-size: .75rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .wire-image, .wire-premise { min-height: 4rem; }
+    .wireframe-large .wire-wide { grid-column: 1 / -1; }
+    .wireframe-large .wire-image, .wireframe-large .wire-premise { grid-column: span 3; }
+    .wireframe-large .wire-card { grid-column: span 2; }
+    .wireframes figcaption { margin-bottom: .5rem; padding-top: 0; font-weight: 600; }
+
+    .mood-intro { margin-bottom: 1.25rem; }
+    .mood-grid img { height: 12rem; }
+    .mood-grid figcaption strong { display: block; color: var(--text); }
+    .credit { margin-top: 1.25rem; }
+
+    .site-footer {
+      padding-block: 1.25rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    @media (min-width: 40rem) {
+      .overview, .design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wireframes { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); }
+      .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 54rem) {
+      .hero { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+      .page-grid, .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="wordmark" href="#home">Wake Up</a>
+      <nav aria-label="Planned site navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#nightmares">The Nightmares</a></li>
+          <li><a href="#development">About / Development</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="home" aria-labelledby="site-name">
+      <div>
+        <p class="kicker">WDD 131 · Week 11 · Site Plan</p>
+        <p class="muted">Site name</p>
+        <h1 id="site-name">Wake Up</h1>
+        <p class="intro">A young newlywed husband has recurring night terrors. The nightmares are psychological and medication-related. <em>Wake Up</em> is a psychological horror game in development in Godot.</p>
+      </div>
+      <figure>
+        <img src="images/hero-hallway.jpg" width="1600" height="2133" alt="Dim hallway with warm light at the far end">
+        <figcaption>Home hero mood reference. Warm light at the end of a dark hallway.</figcaption>
+      </figure>
+    </section>
+
+    <div class="band overview">
+      <section>
+        <h2>Site purpose</h2>
+        <p>Introduce <em>Wake Up</em>, its six nightmares, and its psychological horror tone to players and to the art-major friend who may storyboard the game.</p>
+      </section>
+      <section>
+        <h2>Audience</h2>
+        <p>Players of narrative psychological horror games and the art-major friend who may storyboard the story.</p>
+      </section>
+    </div>
+
+    <section class="band">
+      <h2>Design</h2>
+      <div class="design-grid">
+        <section>
+          <h3>Color schema</h3>
+          <dl class="palette">
+            <div>
+              <dt><span class="swatch" style="--swatch: var(--background)" aria-hidden="true"></span>Near-black</dt>
+              <dd><code>#12121A</code> · Backgrounds</dd>
+            </div>
+            <div>
+              <dt><span class="swatch" style="--swatch: var(--muted)" aria-hidden="true"></span>Cold blue-grey</dt>
+              <dd><code>#8A9BA8</code> · Secondary text and muted elements</dd>
+            </div>
+            <div>
+              <dt><span class="swatch" style="--swatch: var(--accent)" aria-hidden="true"></span>Warm lamp amber</dt>
+              <dd><code>#D9A441</code> · Single accent for headings and links</dd>
+            </div>
+            <div>
+              <dt><span class="swatch" style="--swatch: var(--text)" aria-hidden="true"></span>Soft off-white</dt>
+              <dd><code>#EDEDE8</code> · Body text</dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h3>Typography</h3>
+          <div class="font-sample">
+            <p class="font-label">Cormorant Garamond · Headings</p>
+            <p class="heading-sample">The Last Room</p>
+          </div>
+          <div class="font-sample">
+            <p class="font-label">Inter · Body text</p>
+            <p>A young newlywed husband has recurring night terrors.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Planned pages</h2>
+      <div class="page-grid">
+        <section>
+          <h3>Home</h3>
+          <p>Introduce the premise and set aside space for a teaser.</p>
+        </section>
+        <section id="nightmares">
+          <h3>The Nightmares</h3>
+          <p>Give each nightmare its own section.</p>
+          <ul class="nightmares">
+            <li>The Last Room</li>
+            <li>The Ward</li>
+            <li>The Street That Never Ends</li>
+            <li>The Empty House</li>
+            <li>After Hours</li>
+            <li>A Perfect Morning</li>
+          </ul>
+        </section>
+        <section id="development">
+          <h3>About / Development</h3>
+          <p>Discuss the therapy sessions and flashbacks, and mention that a secret reframes everything.</p>
+          <p>Include development notes about the game in Godot.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Wireframes</h2>
+      <div class="wireframes">
+        <figure>
+          <figcaption>Small view · Mobile</figcaption>
+          <div class="wireframe wireframe-small">
+            <div class="wire-box">Nav</div>
+            <div class="wire-box wire-image">Hero image</div>
+            <div class="wire-box wire-premise">Premise + teaser space</div>
+            <div class="wire-box">Nightmare card 1</div>
+            <div class="wire-box">Nightmare card 2</div>
+            <div class="wire-box">Nightmare card 3</div>
+            <div class="wire-box">Nightmare card 4</div>
+            <div class="wire-box">Nightmare card 5</div>
+            <div class="wire-box">Nightmare card 6</div>
+            <div class="wire-box">Footer · Development notes</div>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Large view · Desktop</figcaption>
+          <div class="wireframe wireframe-large">
+            <div class="wire-box wire-wide">Nav</div>
+            <div class="wire-box wire-image">Hero image</div>
+            <div class="wire-box wire-premise">Premise + teaser space</div>
+            <div class="wire-box wire-card">Nightmare card 1</div>
+            <div class="wire-box wire-card">Nightmare card 2</div>
+            <div class="wire-box wire-card">Nightmare card 3</div>
+            <div class="wire-box wire-card">Nightmare card 4</div>
+            <div class="wire-box wire-card">Nightmare card 5</div>
+            <div class="wire-box wire-card">Nightmare card 6</div>
+            <div class="wire-box wire-wide">Footer · Development notes</div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Imagery and mood references</h2>
+      <p class="mood-intro">These photos guide the site’s visual direction, from the warm light in the Home hero above to the cooler settings in the nightmare references below.</p>
+      <div class="mood-grid">
+        <figure>
+          <img src="images/watcher-hallway.jpg" width="1200" height="627" alt="Silhouetted man walking through a dark hallway toward a light">
+          <figcaption><strong>The Last Room</strong> A hallway silhouette for the watcher motif.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ward-corridor.jpg" width="2048" height="1536" alt="Empty hospital corridor lit by overhead fixtures">
+          <figcaption><strong>The Ward</strong> An empty hospital corridor.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/street-fog.webp" width="600" height="900" alt="Road disappearing into fog at night">
+          <figcaption><strong>The Street That Never Ends</strong> A foggy road at night.</figcaption>
+        </figure>
+      </div>
+      <p class="credit"><small>Photos: Pexels (free license). Hospital corridor photo by Sandy Torchon via Pexels.</small></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="wrap muted">Taegan Irving · WDD 131 Week 11</p>
+  </footer>
+</body>
+</html>
