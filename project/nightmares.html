@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Nightmares | Wake Up</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="wordmark" href="index.html">Wake Up</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="nightmares.html" aria-current="page">The Nightmares</a></li>
+          <li><a href="about.html">About / Development</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <div class="page-intro">
+      <h1>The Nightmares</h1>
+      <p class="lead">In every nightmare, a silent watcher appears, and there is always a route toward an exit.</p>
+    </div>
+    <section class="band" aria-label="Nightmare explorer">
+      <div class="explorer-controls">
+        <div class="field">
+          <label for="nightmare-search">Search nightmares</label>
+          <input type="search" id="nightmare-search">
+        </div>
+        <div id="setting-filters" class="filter-list" role="group" aria-label="Filter by setting"></div>
+      </div>
+      <p id="search-status" role="status"></p>
+      <div id="nightmare-cards" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a href="references.html">References</a>
+    </div>
+  </footer>
+</body>
+</html>

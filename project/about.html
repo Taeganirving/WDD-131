@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About / Development | Wake Up</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="wordmark" href="index.html">Wake Up</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="nightmares.html">The Nightmares</a></li>
+          <li><a href="about.html" aria-current="page">About / Development</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <div class="page-intro">
+      <h1>About / Development</h1>
+    </div>
+    <div class="band story-grid">
+      <section>
+        <h2>Therapy sessions</h2>
+        <p>Therapy sessions frame the story. The husband talks through the nightmares with a therapist who asks hard questions. What he says in therapy shapes the conversation, not the ending.</p>
+      </section>
+      <section>
+        <h2>Flashbacks</h2>
+        <p>Flashbacks are fully playable, not cutscenes. They show the marriage before the nightmares began, the doctor visit, and the first nightmare, in an order that only makes sense later.</p>
+      </section>
+      <section>
+        <h2>Investigation</h2>
+        <p>A secret reframes everything. The full truth arrives in a real-world investigation after the sixth nightmare, and it changes what every earlier scene meant.</p>
+      </section>
+    </div>
+    <section class="band" aria-labelledby="development-heading">
+      <h2 id="development-heading">Development notes</h2>
+      <p class="lead">Wake Up is being built in Godot as a cinematic 2.5D side-on game, inspired by Little Nightmares, Sally Face, and Inside. Release target: August 2027.</p>
+    </section>
+    <section class="band" aria-labelledby="updates-heading">
+      <h2 id="updates-heading">Updates</h2>
+      <form id="updates-form" method="post">
+        <div class="field">
+          <label for="signup-name">Name</label>
+          <input id="signup-name" name="name" type="text" autocomplete="name" pattern=".*\S.*" required>
+        </div>
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="signup-nightmare">Which nightmare interests you most?</label>
+          <select id="signup-nightmare" name="nightmare" required>
+            <option value="">Select a nightmare</option>
+          </select>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" name="playtest">
+          Send me playtest news.
+        </label>
+        <button type="submit">Sign up</button>
+      </form>
+      <p id="signup-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a href="references.html">References</a>
+    </div>
+  </footer>
+</body>
+</html>
